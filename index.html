@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calling & Release Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>TEST</h1>
+      </div>
+    </div>
+
+    <div class="panel toolbar-panel">
+      <div style="display:flex; align-items:center; gap:6px;">
+        <div class="new-label">Editor</div>
+        <select id="currentUser" style="max-width:220px"></select>
+      </div>
+      <button class="btn secondary" id="showCallingsBtn" type="button">Callings</button>
+      <button class="btn secondary" id="showReleasesBtn" type="button">Releases</button>
+      <button class="btn secondary" id="showActiveBtn" type="button">Active</button>
+      <button class="btn secondary" id="showCompletedBtn" type="button">Completed</button>
+      <div class="new-label">New</div>
+      <input id="newPerson" placeholder="Person name" />
+      <input id="newTitle" placeholder="Calling / release title" />
+      <select id="newOrg"></select>
+      <button class="btn green" id="addBtn" type="button">Add Calling</button>
+      <button class="btn secondary" id="printBtn" type="button">Print Table</button>
+      <div class="toolbar-break"></div>
+    </div>
+
+    <div id="printContainer"></div>
+
+    <div class="grid">
+      <main>
+        <section class="panel" id="tableSection">
+          <h2 id="tableTitle">Active Callings</h2>
+          <div class="muted" id="tableSubtitle">This is the main working view for the bishopric.</div>
+          <div class="table-wrap">
+            <table>
+              <thead id="tableHead"></thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <aside class="panel">
+        <div>
+          <h2>Detail</h2>
+          <div class="muted">Edit one record at a time.</div>
+        </div>
+        <div id="detail" class="detail"></div>
+      </aside>
+    </div>
+    <section class="panel" id="auditSection">
+      <h2>Audit Log</h2>
+      <div class="muted">Recent add, save, and delete actions.</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Editor</th>
+              <th>Action</th>
+              <th>Type</th>
+              <th>Person</th>
+              <th>Title</th>
+            </tr>
+          </thead>
+          <tbody id="auditBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
